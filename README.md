@@ -23,7 +23,15 @@ simulating real-world decision-making in a gym environment.
 ## Tech Stack:
 - Python (Flask)  
 - HTML/CSS  
-- JSON for data storage  
+- JSON for data storage
+
+## Project Structure
+gymflow/
+├── app.py
+├── workouts.json
+├── templates/
+├── static/
+└── README.md
 
 ## Installation and Usage
 
