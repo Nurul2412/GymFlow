@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GymFlow</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>GymFlow</h1>
+
+   
+    <button id="startBtn">Start</button>
+
+    <div id="chat"></div>
+
+ 
+    <div id="inputArea" style="display:none;">
+    <input type="text" id="userInput" placeholder="Type workout name, move, or exit">
+    <button onclick="sendInput()">Send</button>
+
+    <div id="suggestions"></div> 
+</div>
+
+
+<script>
+let currentWorkouts = []; 
+let selectedDay = "";
+let selectedMuscle = "";
+
+
+document.getElementById("startBtn").onclick = () => {
+    addBot("Let's start working out with GymFlow!!");
+    showDays();
+    document.getElementById("startBtn").style.display = "none";
+};
+
+
+function showDays() {
+    let days = ["push", "pull", "legs", "arms", "core", "chest", "back"];
+
+    let html = "<div class='bubble-group'>";
+    days.forEach(d => {
+        html += `<button onclick="selectDay('${d}')">${d}</button>`;
+    });
+    html += "</div>";
+
+    addBot("Select your workout day:");
+    addHTML(html);
+}
+
+
+function selectDay(day) {
+    selectedDay = day;
+    addUser(day);
+
+    fetch("/get_muscles", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({day})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.error) {
+            addBot(data.error);
+            return;
+        }
+        showMuscles(data.muscles);
+    });
+}
+
+
+function showMuscles(muscles) {
+    let html = "<div class='bubble-group'>";
+    muscles.forEach(m => {
+        html += `<button onclick="selectMuscle('${m}')">${m}</button>`;
+    });
+    html += "</div>";
+
+    addBot("Which muscle group?");
+    addHTML(html);
+}
+
+function selectMuscle(muscle) {
+    selectedMuscle = muscle;
+    addUser(muscle);
+
+    addBot("What machine is unavailable? (type workout name, 'move', or 'exit')");
+    document.getElementById("inputArea").style.display = "flex";
+
+    fetch("/get_workouts", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+        day: selectedDay,
+        muscle: muscle
+    })
+})
+.then(res => res.json())
+.then(data => {
+    currentWorkouts = data.workouts;
+});
+}
+
+
+function sendInput() {
+    let input = document.getElementById("userInput").value;
+    document.getElementById("userInput").value = "";
+
+    let val = input.toLowerCase().trim();
+    addUser(input);
+
+    fetch("/get_alternatives", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            day: selectedDay,
+            muscle: selectedMuscle,
+            workout: input
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        
+        if (data.reset) {
+            location.reload();
+            return;
+        }
+
+        
+        if (data.move) {
+            showMuscles(data.muscles);
+            return;
+        }
+
+        
+        if (data.error) {
+            addBot(data.error);
+            return;
+        }
+
+        
+        showAlternatives(data.alternatives);
+    });
+}
+
+
+function showAlternatives(alternatives) {
+    let html = "<h3>Alternatives:</h3>";
+
+    alternatives.forEach(w => {
+        html += `
+        <div class="card">
+            <h4>${w.name}</h4>
+            <a href="${w.youtube}" target="_blank">Watch Video</a>
+        </div>
+        `;
+    });
+
+  
+    html += `
+    <div class="bubble-group">
+        <button onclick="quickAction('move')">Move</button>
+        <button onclick="quickAction('exit')">Exit</button>
+    </div>
+    `;
+
+    addHTML(html);
+}
+
+function quickAction(action) {
+    addUser(action);
+
+    fetch("/get_alternatives", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            day: selectedDay,
+            muscle: selectedMuscle,
+            workout: action
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if (data.reset) {
+            location.reload();
+            return;
+        }
+
+        if (data.move) {
+            showMuscles(data.muscles);
+            return;
+        }
+
+        if (data.error) {
+            addBot(data.error);
+            return;
+        }
+
+        showAlternatives(data.alternatives);
+    });
+}
+
+function addBot(text) {
+    document.getElementById("chat").innerHTML += `<div class="bot">${text}</div>`;
+}
+
+function addUser(text) {
+    document.getElementById("chat").innerHTML += `<div class="user">${text}</div>`;
+}
+
+function addHTML(html) {
+    document.getElementById("chat").innerHTML += html;
+}
+document.getElementById("userInput").addEventListener("input", function() {
+
+    let value = this.value.toLowerCase().trim();
+    let box = document.getElementById("suggestions");
+
+    box.innerHTML = "";
+
+    if (value.length < 2) return; 
+
+    let filtered = currentWorkouts.filter(w =>
+        w.name.toLowerCase().includes(value)
+    );
+
+    filtered.forEach(w => {
+        let div = document.createElement("div");
+        div.innerText = w.name;
+        div.classList.add("suggestion-item");
+
+        div.onclick = () => {
+            document.getElementById("userInput").value = w.name;
+            box.innerHTML = "";
+        };
+
+        box.appendChild(div);
+    });
+});
+</script>
+
+</body>
+</html>
