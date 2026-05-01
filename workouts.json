@@ -1,0 +1,313 @@
+{
+  "days": {
+    "pull": {
+      "muscle_groups": {
+        "lats": {
+          "workouts": [
+            {
+              "name": "Lat Pulldown",
+              "youtube": "https://www.youtube.com/watch?v=CAwf7n6Luuc"
+            },
+            {
+              "name": "Pull Up",
+              "youtube": "https://www.youtube.com/watch?v=eGo4IYlbE5g"
+            },
+            {
+              "name": "Close Grip Seated Cable Row",
+              "youtube": "https://www.youtube.com/watch?v=GZbfZ033f74"
+            }
+          ]
+        },
+        "upper back": {
+          "workouts": [
+            {
+              "name": "Barbell Row",
+              "youtube": "https://www.youtube.com/watch?v=vT2GjY_Umpw"
+            },
+            {
+              "name": "T-Bar Row",
+              "youtube": "https://www.youtube.com/watch?v=j3Igk5nyZE4"
+            },
+            {
+              "name": "Chest Supported Row",
+              "youtube": "https://www.youtube.com/watch?v=GZbfZ033f74"
+            },
+            {
+              "name": "Wide Grip Seated Cable Row",
+              "youtube": "https://www.youtube.com/watch?v=GZbfZ033f74"
+            }
+          ]
+        },
+        "rear delts": {
+          "workouts": [
+            {
+              "name": "Face Pull",
+              "youtube": "https://www.youtube.com/watch?v=rep-qVOkqgk"
+            },
+            {
+              "name": "Reverse Pec Deck",
+              "youtube": "https://www.youtube.com/watch?v=EA7u4Q_8HQ0"
+            },
+            {
+              "name": "Rear Delt Dumbbell Fly",
+              "youtube": "https://www.youtube.com/watch?v=pYcpY20QaE8"
+            }
+          ]
+        },
+        "biceps": {
+          "workouts": [
+            {
+              "name": "Preacher Curl",
+              "youtube": "https://www.youtube.com/watch?v=fIWP-FRFNU0"
+            },
+            {
+              "name": "Seated Dumbbell Curls",
+              "youtube": ""
+            },
+            {
+              "name": "Spider Curl",
+              "youtube": ""
+            },
+            {
+              "name": "Bayesian Curl",
+              "youtube": ""
+            },
+            {
+              "name": "Barbell Curl",
+              "youtube": "https://www.youtube.com/watch?v=kwG2ipFRgfo"
+            },
+            {
+              "name": "Hammer Curl",
+              "youtube": "https://www.youtube.com/watch?v=zC3nLlEvin4"
+            }
+          ]
+        },
+        "forearms": {
+          "workouts": [
+            {
+              "name": "Wrist Curl",
+              "youtube": "https://www.youtube.com/watch?v=V5Yz3jKJ7oA"
+            },
+            {
+              "name": "Reverse Curl",
+              "youtube": "https://www.youtube.com/watch?v=GgZB5QyZkZk"
+            }
+          ]
+        }
+      }
+    },
+    "push": {
+      "muscle_groups": {
+        "upper chest": {
+          "workouts": [
+            {
+              "name": "Incline Bench Press",
+              "youtube": "https://www.youtube.com/watch?v=8iPEnn-ltC8"
+            },
+            {
+              "name": "Incline Dumbbell Press",
+              "youtube": "https://www.youtube.com/watch?v=8iPEnn-ltC8"
+            },
+            {
+              "name": "Incline Cable Fly",
+              "youtube": "https://www.youtube.com/watch?v=eozdVDA78K0"
+            }
+          ]
+        },
+        "mid chest": {
+          "workouts": [
+            {
+              "name": "Flat Bench Press",
+              "youtube": "https://www.youtube.com/watch?v=rT7DgCr-3pg"
+            },
+            {
+              "name": "Dumbbell Press",
+              "youtube": "https://www.youtube.com/watch?v=VmB1G1K7v94"
+            },
+            {
+              "name": "Machine Chest Press",
+              "youtube": "https://www.youtube.com/watch?v=srqOu55lrYU"
+            },
+            {
+              "name": "Machine Chest Flies",
+              "youtube": ""
+            }
+          ]
+        },
+        "lower chest": {
+          "workouts": [
+            {
+              "name": "Decline Bench Press",
+              "youtube": "https://www.youtube.com/watch?v=LfyQBUKR8SE"
+            },
+            {
+              "name": "Chest Dips",
+              "youtube": "https://www.youtube.com/watch?v=2z8JmcrW-As"
+            },
+            {
+              "name": "Decline Cable Fly",
+              "youtube": "https://www.youtube.com/watch?v=eozdVDA78K0"
+            }
+          ]
+        },
+        "triceps": {
+          "workouts": [
+            {
+              "name": "Skull Crusher",
+              "youtube": "https://www.youtube.com/watch?v=d_KZxkY_0cM"
+            },
+            {
+              "name": "Tricep Pushdown",
+              "youtube": "https://www.youtube.com/watch?v=2-LAMcpzODU"
+            },
+            {
+              "name": "Overhead Extension",
+              "youtube": "https://www.youtube.com/watch?v=_gsUck-7M74"
+            },
+            {
+              "name": "Dips",
+              "youtube": ""
+            }
+          ]
+        },
+        "front delts": {
+          "workouts": [
+            {
+              "name": "Shoulder Press",
+              "youtube": ""
+            },
+            {
+              "name": "Overhead Press",
+              "youtube": "https://youtu.be/M2rwvNhTOu0"
+            }
+          ]
+        },
+        "side delts": {
+          "workouts": [
+            {
+              "name": "Cable Lateral Raises",
+              "youtube": ""
+            },
+            {
+              "name": "Dumbbell Lateral Raises",
+              "youtube": ""
+            },
+            {
+              "name": "Machine Lateral Raises",
+              "youtube": ""
+            },
+            {
+              "name": "Upright Rows",
+              "youtube": ""
+            }
+          ]
+        }
+      }
+    },
+    "legs": {
+      "muscle_groups": {
+        "glutes": {
+          "workouts": [
+            {
+              "name": "Squats",
+              "youtube": ""
+            },
+            {
+              "name": "Weighted Squats",
+              "youtube": ""
+            },
+            {
+              "name": "Hack Squat",
+              "youtube": ""
+            },
+            {
+              "name": "Bulgarian Split Squat",
+              "youtube": ""
+            },
+            {
+              "name": "Hip Thrusts",
+              "youtube": ""
+            }
+          ]
+        },
+        "hamstring": {
+          "workouts": [
+            {
+              "name": "Squats",
+              "youtube": ""
+            },
+
+            {
+                "name": "Hip Extension",
+                "youtube": "https://share.google/swboAzFvdjFsjrchy"
+            },
+
+            {
+              "name": "Leg Press",
+              "youtube": "https://share.google/B9hsl26JYLtibuDvI"
+
+            }
+          ]
+        },
+        "Quad":{
+          "workouts": [
+            {
+              "name": "Leg Extension",
+              "youtube": ""
+
+            },
+
+            {
+              "name": "Hack Squat",
+              "youtube": ""
+
+            },
+            {
+              "name": "Leg Press",
+              "youtube": ""
+            }
+          ]
+        }
+      }
+    },
+    "core" :{
+      "muscle_groups" :{
+        "abs": {
+          "workouts": [
+            {
+              "name": "Leg Raises",
+              "youtube": ""
+            },
+
+            {
+              "name": "Sit Ups",
+              "youtube": ""
+            },
+
+            {
+              "name": "Abdominal Crunch Machine",
+              "youtube": ""
+            },
+
+            {
+              "name": "Dragon Flys",
+              "youtube": ""
+            }
+
+
+          ]
+        },
+
+        "lower back": {
+          "workouts":[
+            {
+              "name" : "Dead Lift",
+              "youtube": ""
+            }
+          ]
+        }
+      }
+
+    }
+  }
+}
